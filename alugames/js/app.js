@@ -36,7 +36,7 @@ function alterarStatus(codigoJogo){
     console.log('jogos alugados = '+alugados());
 }
 
-
+// desafio 3
 let palavra1 = "seres";
 let palavra2 = "teste";
 let palavra3 = "javascript";
@@ -54,3 +54,46 @@ function palindromo(palavra){
     }
     return palavra == invertida;
 }
+
+//desafio 4
+
+ordena(1, 2, 3);
+ordena(1, 3, 2);
+ordena(2, 1, 3);
+ordena(2, 3, 1);
+ordena(3, 1, 2);
+ordena(3, 2, 1);
+
+function ordena(numero1, numero2, numero3){
+    var maior;
+    var meio;
+    var menor;
+    if(numero1 > numero2 && numero2 > numero3){
+        maior = numero1;
+        meio = numero2;
+        menor = numero3;
+    } else if(numero1 > numero3 && numero3 > numero2){
+        maior = numero1;
+        meio = numero3;
+        menor = numero2;
+    } else if(numero2 > numero1 && numero1 > numero3){
+        maior = numero2;
+        meio = numero1;
+        menor = numero3;
+    } else if(numero2 > numero3 && numero3 > numero1){
+        maior = numero2;
+        meio = numero3;
+        menor = numero1;
+    } else if(numero3 > numero1 && numero1 > numero2){        
+        maior = numero3;
+        meio = numero1;
+        menor = numero2;
+    } else if(numero3 > numero2 && numero2 > numero1){        
+        maior = numero3;
+        meio = numero2;
+        menor = numero1;
+    }
+    console.log(`${menor}, ${meio}, ${maior}`);
+}
+
+
