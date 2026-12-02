@@ -5,39 +5,41 @@ function adicionar(){
     // componentes
     let selectProduto = document.getElementById('produto');
     let inputQuantidade =  document.getElementById('quantidade');
-    let listaProdutos = document.getElementById('lista-produtos');
-    let spanValorTotal = document.getElementById('valor-total');
 
-    //dados do produto
+    //----------
+    //extrair dados do produto
     let produto = selectProduto.value;    
     let dadosProduto = produto.split('-');
     let nomeProduto = dadosProduto[0];
     let precoProduto = tratarValor(dadosProduto[1]);
-    console.log(produto);    
-    console.log(dadosProduto);
-
     
+    //----------
     //quantidade
-    let quantidade = parseInt(inputQuantidade.value);
-    console.log(quantidade);
+    let quantidade = parseInt(inputQuantidade.value);    
     
     if (isNaN(quantidade) || quantidade <= 0) {
         alert('Quantidade inválida');
         return;
     }
 
+    //----------
+    //incluir no carrinho
+    incluirProdutoNoCarrinho(nomeProduto, quantidade, precoProduto);
+    
+    //----------
+    //limpeza
+    inputQuantidade.value = '';
+    selectProduto.selectedIndex = 0;
+}
 
-    //total
-    let valorTotal = tratarValor(spanValorTotal.innerHTML);
-    console.log(valorTotal);
+function incluirProdutoNoCarrinho(nomeProduto, quantidade, precoProduto){
 
+    console.log(`produto: ${nomeProduto} quantidade: ${quantidade} preco unitario:${precoProduto}`);
+    
     let totalItem = quantidade * precoProduto;
-    valorTotal = valorTotal + totalItem;
 
-    //let qtde = '1';
-    //let nomeProduto = 'Celular'
-    //let preco = '1400';
-    console.log(valorTotal.innerHTML);
+    let listaProdutos = document.getElementById('lista-produtos');    
+    
     listaProdutos.innerHTML = listaProdutos.innerHTML + 
     '<section class="carrinho__produtos__produto">'
     +'<span class="texto-azul">'
@@ -53,11 +55,18 @@ function adicionar(){
     '</section>'
     ;
     
-    spanValorTotal.innerHTML = 'R$'+valorTotal+",00";
+    somarAoTotal(totalItem);
+}
 
-    //limpeza
-    inputQuantidade.value = '';
-    selectProduto.selectedIndex = 0;
+function somarAoTotal(totalItem){
+    
+    let spanValorTotal = document.getElementById('valor-total');
+    let valorTotal = tratarValor(spanValorTotal.innerHTML);
+    
+    console.log(valorTotal);
+    
+    valorTotal = valorTotal + totalItem;
+    spanValorTotal.innerHTML = 'R$'+valorTotal+",00";
 }
 
 function tratarValor(valorComCifrao){
@@ -66,7 +75,8 @@ function tratarValor(valorComCifrao){
 
 function limpar(){
     let listaProdutos = document.getElementById("lista-produtos");
- listaProdutos.innerHTML = '<section class="carrinho__produtos__produto">'
+    
+    listaProdutos.innerHTML = '<section class="carrinho__produtos__produto">'
     +'</section">';
 
     let valorTotal = document.getElementById('valor-total');
