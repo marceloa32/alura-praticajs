@@ -9,6 +9,12 @@ function adicionar(){
     //----------
     //extrair dados do produto
     let produto = selectProduto.value;    
+
+    //desafio 1
+    if (produto == null || produto == ""){
+        alert('Produto inválido');
+        return;
+    }
     let dadosProduto = produto.split('-');
     let nomeProduto = dadosProduto[0];
     let precoProduto = tratarValor(dadosProduto[1]);
@@ -17,6 +23,7 @@ function adicionar(){
     //quantidade
     let quantidade = parseInt(inputQuantidade.value);    
     
+    //desafio 1
     if (isNaN(quantidade) || quantidade <= 0) {
         alert('Quantidade inválida');
         return;
