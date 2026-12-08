@@ -26,6 +26,7 @@ function comprar(){
         return;
     }
 
+    //desafio 1
     if(isNaN(quantidade) || quantidade <= 0){
         alert('Quantidade invalida');
         return;
@@ -67,3 +68,6 @@ function atualizarQuantidade(tipoIngresso, quantidade){
         objInferior.textContent = qtdInferior;            
     }   
 }
+
+
+
