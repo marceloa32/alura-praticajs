@@ -1,0 +1,98 @@
+function adicionar(){
+    let objAmigo = document.getElementById('nome-amigo');
+    let objListaAmigos = document.getElementById('lista-amigos');
+    let nomeAmigo = objAmigo.value;
+
+    if(!nomeAmigo){
+        alert('Informe o nome de um amigo');
+    }
+
+    let amigos = objListaAmigos.textContent.split(',');
+    if(amigos.includes(nomeAmigo)){
+        alert(`${nomeAmigo} já faz parte do Amigo Secreto`);
+    }
+
+    if(objListaAmigos.textContent == ''){
+        objListaAmigos.textContent = nomeAmigo;
+    } else { 
+        objListaAmigos.textContent = objListaAmigos.textContent +', ' + nomeAmigo;
+    }
+
+    objAmigo.value = '';
+}
+
+
+function sortear(){
+
+    let objListaAmigos = document.getElementById('lista-amigos');
+    let objListaSorteio = document.getElementById('lista-sorteio');
+
+    if(objListaAmigos.textContent == ''){
+        alert('Adicione participantes antes de sortear!');
+        return;
+    }
+
+    let amigos = objListaAmigos.textContent.split(',');
+    if(amigos.length < 3){
+        alert('Adicione mais participantes antes de sortear!');
+        return;
+    }
+
+    objListaSorteio.innerHTML = '';
+    let disponiveis = objListaAmigos.textContent.split(',');
+    let sorteio = [];
+
+    let sorteou = false;
+
+    while(!sorteou){
+
+        sorteio = gerarNumeros(amigos.length);
+
+        let ok = true;
+        for(let i = 0; i < amigos.length; i++){
+            if(sorteio[i] == i){
+                console.log(amigos[i] + ' sorteou a si mesmo');
+                ok = false;
+                break;
+            }
+        }
+
+        if(ok){
+            sorteou = true;
+        }
+    }
+
+    for(let i = 0; i < amigos.length; i++){
+
+        objListaSorteio.innerHTML = objListaSorteio.innerHTML 
+        + `${amigos[i]} -> ${amigos[sorteio[i]]} <br>`;
+
+    }
+
+
+
+
+}
+
+function gerarNumeros(qtd){
+    let sorteio = [];
+    while(sorteio.length < qtd){
+        let numeroEscolhido = parseInt(Math.random() * qtd);
+       // console.log(numeroEscolhido);
+        if(!sorteio.includes(numeroEscolhido)){
+            sorteio.push(numeroEscolhido);
+        }
+    }
+    console.log(sorteio);
+    return sorteio;
+    
+}
+
+function reiniciar(){
+    let objAmigo = document.getElementById('nome-amigo');
+    let objListaAmigos = document.getElementById('lista-amigos');
+    let objListaSorteio = document.getElementById('lista-sorteio');
+    objAmigo.value = '';
+    objListaAmigos.textContent = '';
+    objListaSorteio.textContent = '';
+}
