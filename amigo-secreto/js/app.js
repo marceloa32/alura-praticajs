@@ -7,15 +7,17 @@ function adicionar(){
         alert('Informe o nome de um amigo');
     }
 
-    let amigos = objListaAmigos.textContent.split(',');
+    let amigos = objListaAmigos.textContent.split(', ');
     if(amigos.includes(nomeAmigo)){
         alert(`${nomeAmigo} já faz parte do Amigo Secreto`);
     }
 
+    let buttonAmigo = `<button onclick=remover('${nomeAmigo}')>${nomeAmigo}</button>`;
     if(objListaAmigos.textContent == ''){
-        objListaAmigos.textContent = nomeAmigo;
+        objListaAmigos.innerHTML = buttonAmigo;
     } else { 
-        objListaAmigos.textContent = objListaAmigos.textContent +', ' + nomeAmigo;
+        objListaAmigos.innerHTML = objListaAmigos.innerHTML + ', ' + buttonAmigo;
+        //objListaAmigos.textContent = objListaAmigos.textContent +', ' + nomeAmigo;
     }
 
     objAmigo.value = '';
@@ -32,14 +34,14 @@ function sortear(){
         return;
     }
 
-    let amigos = objListaAmigos.textContent.split(',');
+    let amigos = objListaAmigos.textContent.split(', ');
     if(amigos.length < 3){
         alert('Adicione mais participantes antes de sortear!');
         return;
     }
 
     objListaSorteio.innerHTML = '';
-    let disponiveis = objListaAmigos.textContent.split(',');
+    let disponiveis = objListaAmigos.textContent.split(', ');
     let sorteio = [];
 
     let sorteou = false;
@@ -95,4 +97,33 @@ function reiniciar(){
     objAmigo.value = '';
     objListaAmigos.textContent = '';
     objListaSorteio.textContent = '';
+}
+
+function remover(amigo){
+    console.log(amigo);
+    let objListaAmigos = document.getElementById('lista-amigos');   
+    let amigos = objListaAmigos.textContent.split(', ');
+    if(amigos.includes(amigo)){
+        amigos = removerDoArray(amigos,amigo);
+    }
+    console.log(amigos);
+    let novos = '';
+    for(let i = 0; i < amigos.length; i++){
+        if(novos.length > 0){
+            novos += ', ';
+        }
+        let buttonAmigo = `<button onclick=remover('${amigos[i]}')>${amigos[i]}</button>`;
+        novos += buttonAmigo;
+    }
+    objListaAmigos.innerHTML = novos;
+}
+
+function removerDoArray(array, remover){
+    let novo = [];
+    for(let i = 0; i < array.length; i++){
+        if(array[i] != remover){
+            novo.push(array[i]);
+        }
+    }
+    return novo;
 }
