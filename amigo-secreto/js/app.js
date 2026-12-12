@@ -5,11 +5,13 @@ function adicionar(){
 
     if(!nomeAmigo){
         alert('Informe o nome de um amigo');
+        return;
     }
 
     let amigos = objListaAmigos.textContent.split(', ');
-    if(amigos.includes(nomeAmigo)){
+    if(jaEstaNaLista(amigos, nomeAmigo)){
         alert(`${nomeAmigo} já faz parte do Amigo Secreto`);
+        return;
     }
 
     let buttonAmigo = `<button onclick=remover('${nomeAmigo}')>${nomeAmigo}</button>`;
@@ -126,4 +128,14 @@ function removerDoArray(array, remover){
         }
     }
     return novo;
+}
+
+
+function jaEstaNaLista(amigos, amigo){
+    for(let i = 0; i < amigos.length; i++){
+        if(amigos[i].toUpperCase() == amigo.toUpperCase()){
+            return true;
+        }
+    }
+    return false;
 }
